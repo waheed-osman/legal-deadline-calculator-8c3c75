@@ -228,7 +228,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Text('تاريخ بدء الميعاد (يوم الحكم أو الإعلان)', style: theme.textTheme.labelMedium),
                       const SizedBox(height: 8),
                       InkWell(
-                        onPress: () => _pickDate(context),
+                        onTap: () => _pickDate(context),
                         borderRadius: BorderRadius.circular(14),
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
