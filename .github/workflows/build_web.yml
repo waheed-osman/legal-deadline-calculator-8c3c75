@@ -59,11 +59,16 @@ jobs:
         run: |
           flutter build web --release --base-href "/legal-deadline-calculator-8c3c75/" --no-wasm-dry-run
           touch build/web/.nojekyll
+      - name: Prepare local Web artifact (base href "/")
+        run: |
+          cp -r build/web build/web_local
+          sed -i 's|<base href="[^"]*">|<base href="/">|' build/web_local/index.html
+          touch build/web_local/.nojekyll
       - name: Upload Web build
         uses: actions/upload-artifact@v4
         with:
           name: web
-          path: build/web
+          path: build/web_local
       - name: Deploy to GitHub Pages branch
         uses: peaceiris/actions-gh-pages@v4
         continue-on-error: true
